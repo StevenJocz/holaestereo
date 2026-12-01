@@ -22,6 +22,7 @@ export const STATION = {
   name: "Hola Estereo",
   frequency: "106.7 FM",
   slogan: "Alegre y Popular",
+  address: "Calle 9 12-03 Segundo Piso, Barrio Barranca 2",
   city: "Santa Fe de Antioquia",
   email: "ventas1@holaestereo.com",
   whatsapp: "320 612 7633",

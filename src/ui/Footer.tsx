@@ -59,7 +59,7 @@ export function Footer() {
                 <li>
                   <span className="site-footer__plain">
                     <span className="site-footer__dot" aria-hidden="true" />
-                    {STATION.city}
+                    {STATION.address}, {STATION.city}
                   </span>
                 </li>
               </ul>
