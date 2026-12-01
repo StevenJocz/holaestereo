@@ -829,6 +829,135 @@
   bottom: 0;
 }
 
+/* ---------- Esquinas de marco ---------- */
+
+/* Cuatro esquinas de 0.8rem en líneas de 1 px (los marcos del hero y de los títulos). */
+.corner-marks {
+  --corner: 0.8rem;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor, currentColor) top left / var(--corner) 1px,
+    linear-gradient(currentColor, currentColor) top left / 1px var(--corner),
+    linear-gradient(currentColor, currentColor) top right / var(--corner) 1px,
+    linear-gradient(currentColor, currentColor) top right / 1px var(--corner),
+    linear-gradient(currentColor, currentColor) bottom left / var(--corner) 1px,
+    linear-gradient(currentColor, currentColor) bottom left / 1px var(--corner),
+    linear-gradient(currentColor, currentColor) bottom right / var(--corner) 1px,
+    linear-gradient(currentColor, currentColor) bottom right / 1px var(--corner);
+  background-repeat: no-repeat;
+}
+
+/* ---------- Botón redondo (CTA) ---------- */
+
+.cta-badge {
+  position: relative;
+  flex-shrink: 0;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  text-align: center;
+  isolation: isolate;
+  transition: color 0.3s var(--ease-power3-out);
+}
+
+.cta-badge__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background-color: var(--red);
+  transition: background-color 0.3s var(--ease-power3-out);
+}
+
+/* El amarillo de la referencia pasa a blanco con texto negro. */
+.cta-badge--white {
+  color: var(--ink);
+}
+
+.cta-badge--white .cta-badge__bg {
+  background-color: var(--white);
+}
+
+.cta-badge__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 20rem;
+  font-family: var(--font-mono);
+  font-size: 2.4rem;
+  line-height: 1.5;
+  letter-spacing: 0.072rem;
+  text-transform: uppercase;
+  transform: rotate(-2.77deg);
+}
+
+.cta-badge__underline {
+  width: 100%;
+  height: 1.6rem;
+  margin-top: -0.4rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta-badge:hover {
+    color: var(--white);
+  }
+
+  .cta-badge:hover .cta-badge__bg {
+    background-color: var(--black);
+  }
+}
+
+@media (orientation: portrait), (orientation: landscape) and (width <= 960px) {
+  .cta-badge__label {
+    font-size: 2rem;
+  }
+}
+
+/* ---------- Máquina de escribir ---------- */
+
+.typewriter {
+  position: relative;
+  display: inline-block;
+}
+
+.typewriter__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.typewriter__letter {
+  display: inline-block;
+}
+
+.typewriter__caret {
+  position: absolute;
+  top: 0.15em;
+  left: 0;
+  width: 1px;
+  height: 1em;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Antes de entrar en pantalla: círculos y textos esperan ocultos (solo con JS y movimiento). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .cta-badge:not([data-entered]) .cta-badge__bg {
+    transform: scale(0);
+  }
+
+  html.js .cta-badge:not([data-entered]) .cta-badge__label,
+  html.js .typewriter:not([data-typed]) .typewriter__letter {
+    opacity: 0;
+  }
+}
+
 /* ---------- Movimiento reducido ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -851,7 +980,9 @@
   .post-card__corner,
   .post-card__title,
   .site-footer__list a,
-  .drawer__link {
+  .drawer__link,
+  .cta-badge,
+  .cta-badge__bg {
     transition: none;
   }
 }

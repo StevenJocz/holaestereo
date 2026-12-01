@@ -2,11 +2,16 @@
 
 import { gsap } from "gsap";
 import { Fragment, useEffect, useRef } from "react";
+import { useFitWords } from "./fitWords";
 
 type SplitRevealProps = {
   text: string;
-  as?: "h1" | "h2";
+  as?: "h1" | "h2" | "h3" | "p";
   className?: string;
+  /** Reduce la letra si alguna palabra no cabe en el ancho (ver `fitWords`). */
+  fit?: boolean;
+  /** Retraso en segundos al dispararse (cascada entre títulos hermanos: 0.08 s). */
+  delay?: number;
 };
 
 /** Medido en la referencia: cada letra crece desde la base en 0.8 s, 0.015 s entre letras, power3.out. */
@@ -55,8 +60,9 @@ export function revealChars(root: Element, delay = 0) {
  * (`html.js [data-split-reveal]`), así no hay parpadeo; sin JS o con
  * movimiento reducido, el texto se ve quieto.
  */
-export function SplitReveal({ text, as: Tag = "h2", className }: SplitRevealProps) {
+export function SplitReveal({ text, as: Tag = "h2", className, fit = false, delay = 0 }: SplitRevealProps) {
   const ref = useRef<HTMLHeadingElement>(null);
+  useFitWords(ref, undefined, fit);
 
   useEffect(() => {
     const el = ref.current;
@@ -71,7 +77,7 @@ export function SplitReveal({ text, as: Tag = "h2", className }: SplitRevealProp
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        tween = revealChars(el);
+        tween = revealChars(el, delay);
         el.dataset.revealed = "true";
       },
       { threshold: 0, rootMargin: "0px" },
@@ -82,7 +88,7 @@ export function SplitReveal({ text, as: Tag = "h2", className }: SplitRevealProp
       observer.disconnect();
       tween?.kill();
     };
-  }, [text]);
+  }, [text, delay]);
 
   return (
     <Tag ref={ref} className={["split", className].filter(Boolean).join(" ")} data-split-reveal="" aria-label={text}>

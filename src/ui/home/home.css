@@ -1,0 +1,845 @@
+/*
+ * Portada. Medidas en rem del sistema fluido (1rem = 10 px al ancho de
+ * diseño), tomadas de patriciafaure.com sección por sección; ver
+ * docs/reference-notes.md («Portada»). Colores de Hola Estereo.
+ */
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  /* Deja libre el alto de la cabecera fija (9rem) más medio rem, como la referencia. */
+  padding-top: 9.5rem;
+}
+
+.hero__canvas {
+  position: relative;
+  height: 80.5rem;
+}
+
+.hero__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120rem;
+  padding: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+.hero__word {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__stack {
+  position: absolute;
+  inset: 0 4rem;
+}
+
+.hero__ghost,
+.hero__panel {
+  position: absolute;
+  inset: 0;
+  transform: scale(var(--ghost-scale, 1)) rotate(var(--ghost-rotate, 0deg));
+}
+
+.hero__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4rem;
+  padding: 4rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero__slogan {
+  font-size: 2rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hero__name {
+  width: 100%;
+}
+
+.hero__name .fit-text {
+  margin-inline: auto;
+  line-height: 0.82;
+}
+
+.hero__name--stacked {
+  display: none;
+}
+
+.hero__frequency {
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 12.8rem;
+  line-height: 0.78;
+  text-transform: uppercase;
+}
+
+/* Las dos marquesinas montan sobre el borde inferior del lienzo, solapadas entre sí. */
+.hero__marquees {
+  position: relative;
+  z-index: 2;
+  margin-top: -12rem;
+  margin-bottom: -1.4rem;
+}
+
+.hero__marquees .marquee + .marquee {
+  margin-top: -6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero:not([data-intro]) .hero__ghost,
+  html.js .hero:not([data-intro]) .hero__panel {
+    transform: scale(0);
+  }
+
+  html.js .hero:not([data-intro]) .hero__word .split__char {
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+  }
+}
+
+/* ---------- Collections (categorías de noticias) ---------- */
+
+.collections {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 9rem 2rem 16rem;
+}
+
+.collections__header {
+  position: relative;
+  max-width: 100%;
+  padding: 0 4rem 2rem;
+}
+
+.collections__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  margin-top: 10rem;
+}
+
+.collections__item {
+  position: relative;
+  max-width: 100%;
+}
+
+.collections__link {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.collections__number {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  padding: 0.4rem 1rem;
+  isolation: isolate;
+  transition:
+    color 0.3s var(--ease-power3-out),
+    transform 0.3s var(--ease-power3-out);
+}
+
+/* El fondo negro de la referencia: aquí blanco sobre el azul, que sube desde abajo. */
+.collections__number::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--white);
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  transition: transform 0.3s var(--ease-power3-out);
+}
+
+.collections__name {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-power3-out);
+}
+
+.collections__photos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.collections__photo {
+  --x: 0rem;
+  --y: 0rem;
+  --rotate: 0deg;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  background-color: var(--grey-bg);
+  transform: translate(var(--x), var(--y)) rotate(0deg) scale(0);
+  transition: transform 0.3s var(--ease-power3-out);
+}
+
+.collections__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Tamaños, posiciones y giros medidos en la referencia. Allí se miden desde
+ * el centro de un nombre de ~44rem; como aquí los nombres son más anchos, se
+ * miden desde el borde más cercano para que las fotos no tapen el texto.
+ */
+.collections__photo--1 {
+  --x: 6.2rem;
+  --y: -20rem;
+  --rotate: 7.8deg;
+  left: 100%;
+  width: 30rem;
+  aspect-ratio: 3 / 4;
+}
+
+.collections__photo--2 {
+  --x: -38.9rem;
+  --y: -28.7rem;
+  --rotate: -5.2deg;
+  left: 0;
+  width: 22rem;
+  aspect-ratio: 3 / 4;
+}
+
+.collections__photo--3 {
+  --x: -29.9rem;
+  --y: 13rem;
+  --rotate: 7.1deg;
+  left: 0;
+  width: 24rem;
+  aspect-ratio: 1;
+}
+
+/* Elementos pares: las fotos salen hacia el lado contrario. */
+.collections__item--mirror .collections__photo--1 {
+  --x: -36.2rem;
+  --rotate: -7.8deg;
+  left: 0;
+}
+
+.collections__item--mirror .collections__photo--2 {
+  --x: 16.9rem;
+  --rotate: 5.2deg;
+  left: 100%;
+}
+
+.collections__item--mirror .collections__photo--3 {
+  --x: 5.9rem;
+  --rotate: -7.1deg;
+  left: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collections__link:hover .collections__number,
+  .collections__link:focus-visible .collections__number {
+    color: var(--blue);
+    transform: rotate(-2.48deg);
+  }
+
+  .collections__link:hover .collections__number::after,
+  .collections__link:focus-visible .collections__number::after {
+    transform: scaleY(1);
+  }
+
+  .collections__link:hover .collections__name,
+  .collections__link:focus-visible .collections__name {
+    color: var(--red);
+  }
+
+  .collections__link:hover .collections__photo {
+    transform: translate(var(--x), var(--y)) rotate(var(--rotate)) scale(1);
+    transition-duration: 0.8s;
+  }
+
+  .collections__link:hover .collections__photo--2 {
+    transition-delay: 0.05s;
+  }
+
+  .collections__link:hover .collections__photo--3 {
+    transition-delay: 0.1s;
+  }
+}
+
+.collections__cta {
+  margin-top: 8rem;
+}
+
+/* ---------- Backstage (galerías y videos) ---------- */
+
+.backstage {
+  padding-top: 6.5rem;
+}
+
+.backstage__title {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--gutter);
+}
+
+.backstage__media {
+  margin-top: -3rem;
+}
+
+.backstage__frame {
+  position: relative;
+  aspect-ratio: 1385 / 787;
+  overflow: hidden;
+  background-color: var(--grey-bg);
+  display: grid;
+  place-items: center;
+}
+
+.backstage__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.backstage__ctas {
+  position: relative;
+  display: flex;
+  gap: 2rem;
+}
+
+/* ---------- Frases ---------- */
+
+.words {
+  padding: 9rem 0;
+}
+
+.words__line {
+  text-align: center;
+}
+
+.words__line + .words__line {
+  margin-top: 2rem;
+}
+
+/* ---------- Quiénes somos ---------- */
+
+.about {
+  padding-top: 22.4rem;
+}
+
+.about__container {
+  position: relative;
+}
+
+.about__marquee .marquee {
+  --marquee-bg: var(--red);
+}
+
+.about__panel {
+  position: relative;
+  z-index: 1;
+  margin-top: -42rem;
+  padding: 9rem 0 12rem;
+}
+
+.about__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about__photo {
+  width: 48.5rem;
+  height: 72.7rem;
+  margin: 7rem 0 -16rem;
+  display: grid;
+  place-items: center;
+  /* En lugar de la foto de la referencia: tarjeta azul con el logo en un disco blanco. */
+  background-color: var(--blue);
+}
+
+.about__logo {
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("/brand/logo-large.png") center / 78% auto no-repeat var(--white);
+}
+
+.about__titles {
+  position: relative;
+  width: 80rem;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Cada línea ocupa todo el ancho, así el ajuste de letra sabe cuánto espacio hay. */
+  align-items: stretch;
+  color: var(--white);
+}
+
+.about__title {
+  text-align: center;
+}
+
+.about__quote {
+  position: absolute;
+  top: 43.6rem;
+  left: 5.3rem;
+  width: 31.4rem;
+  font-size: 2rem;
+  line-height: 1.3;
+  color: var(--white);
+  transform: rotate(7.9deg);
+}
+
+.about__cta {
+  position: relative;
+  margin-top: -6rem;
+}
+
+/* ---------- Últimas noticias ---------- */
+
+.latest__canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 13rem 1rem 6.5rem;
+}
+
+/* El título cabe entre las columnas de los lados, que suben a su altura. */
+.latest__title {
+  position: relative;
+  z-index: 1;
+  width: 58.9rem;
+}
+
+.latest__grid {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 6rem;
+}
+
+.latest__col {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  width: 38.8rem;
+}
+
+.latest__col:first-child,
+.latest__col:last-child {
+  margin-top: -27rem;
+}
+
+.latest__cta {
+  margin-top: 6rem;
+}
+
+/* ---------- Pauta ---------- */
+
+.contact-cta__hero {
+  position: relative;
+  /* 95.9rem en la referencia, más 4rem porque el título ocupa dos líneas. */
+  height: 99.9rem;
+  color: var(--white);
+}
+
+.contact-cta__bg {
+  position: absolute;
+  inset: 0 var(--gutter);
+}
+
+.contact-cta__word {
+  position: absolute;
+  top: 68.8rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4.2rem 0 3.8rem;
+  font-family: var(--font-display);
+  font-size: 30rem;
+  line-height: 0.82;
+}
+
+.contact-cta__header {
+  position: relative;
+  padding: 14rem var(--gutter) 0;
+}
+
+.contact-cta__title {
+  max-width: 100rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.contact-cta__quote {
+  position: absolute;
+  z-index: 1;
+  font-size: 2rem;
+  line-height: 1.3;
+  transition: color 0.3s var(--ease-power1-out);
+}
+
+/* Más arriba que en la referencia (9.6rem): aquí el título es más ancho y las notas lo tocarían. */
+.contact-cta__quote--1 {
+  top: 5rem;
+  left: 10.4rem;
+  width: 25.2rem;
+  transform: rotate(4.4deg);
+}
+
+.contact-cta__quote--2 {
+  top: 5.4rem;
+  right: 11.3rem;
+  width: 27.8rem;
+  text-align: right;
+  transform: rotate(-5.3deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-cta__quote:hover {
+    color: var(--red);
+  }
+}
+
+.contact-cta__media {
+  position: absolute;
+  top: 40rem;
+  left: 50%;
+  width: 91.8rem;
+  height: 65.3rem;
+  transform: translateX(-50%);
+}
+
+.contact-cta__card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4rem;
+  padding: 4rem;
+  text-align: center;
+  transform: rotate(-1.34deg);
+}
+
+.contact-cta__card-label {
+  font-size: 1.6rem;
+  line-height: 1.5;
+  letter-spacing: 0.048rem;
+  text-transform: uppercase;
+}
+
+.contact-cta__card-phone {
+  font-family: var(--font-display);
+  font-size: 12.8rem;
+  line-height: 0.88;
+  white-space: nowrap;
+}
+
+.contact-cta__card-mail {
+  font-size: 2.4rem;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+
+.contact-cta__cta {
+  position: absolute;
+  top: -4.7rem;
+  right: -13rem;
+}
+
+.contact-cta__marquees {
+  position: relative;
+  z-index: 2;
+  margin-top: -5rem;
+}
+
+.contact-cta__marquees .marquee + .marquee {
+  margin-top: -6rem;
+}
+
+/* ---------- Móvil ---------- */
+
+@media (orientation: portrait), (orientation: landscape) and (width <= 960px) {
+  .hero {
+    padding-top: 1rem;
+  }
+
+  .hero__canvas {
+    height: 81.2rem;
+  }
+
+  .hero__frame {
+    width: calc(100% - 2 * var(--gutter));
+    padding: 3rem 0;
+    flex-direction: column;
+  }
+
+  .hero__word {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero__stack {
+    inset: 0 1rem;
+  }
+
+  .hero__panel {
+    padding: 2rem;
+    gap: 2rem;
+  }
+
+  .hero__slogan {
+    font-size: 1.6rem;
+  }
+
+  .hero__name--wide {
+    display: none;
+  }
+
+  .hero__name--stacked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__frequency {
+    font-size: 8rem;
+  }
+
+  .hero__marquees {
+    margin-top: -12rem;
+    margin-bottom: -0.4rem;
+  }
+
+  .hero__marquees .marquee + .marquee,
+  .contact-cta__marquees .marquee + .marquee {
+    margin-top: -2rem;
+  }
+
+  .collections {
+    padding: 19.8rem 2rem 6rem;
+  }
+
+  .collections__header {
+    padding: 0 1.6rem 1rem;
+  }
+
+  .collections__list {
+    gap: 1.4rem;
+    margin-top: 6rem;
+  }
+
+  .collections__photos {
+    display: none;
+  }
+
+  .collections__cta {
+    margin-top: 6rem;
+  }
+
+  .backstage {
+    padding-top: 3rem;
+  }
+
+  .backstage__title,
+  .words__line {
+    font-size: 16rem;
+  }
+
+  .backstage__media {
+    margin-top: -4rem;
+  }
+
+  .backstage__frame {
+    aspect-ratio: 335 / 618;
+  }
+
+  .backstage__ctas {
+    flex-direction: column;
+  }
+
+  /* Dos botones en vez de uno: más chicos para que la foto se siga viendo. */
+  .backstage__ctas .cta-badge {
+    width: 20rem;
+    height: 20rem;
+  }
+
+  .words {
+    padding: 4.5rem 0;
+  }
+
+  .about {
+    padding-top: 3rem;
+  }
+
+  .about__panel {
+    margin-top: 0;
+    padding: 5rem 0 6rem;
+  }
+
+  .about__photo {
+    order: 1;
+    width: 30.2rem;
+    height: 45.2rem;
+    margin: 0 0 3rem;
+  }
+
+  .about__titles {
+    order: 2;
+  }
+
+  .about__title {
+    font-size: 16rem;
+  }
+
+  /* En móvil la referencia oculta la cita; aquí es el texto de la emisora, así que va debajo. */
+  .about__quote {
+    order: 3;
+    position: static;
+    width: auto;
+    max-width: 30rem;
+    margin-top: 3rem;
+    text-align: center;
+    transform: rotate(2deg);
+  }
+
+  .about__cta {
+    order: 4;
+    margin-top: 4rem;
+  }
+
+  .latest__canvas {
+    padding: 9rem 1rem;
+  }
+
+  .latest__title {
+    width: 100%;
+  }
+
+  .latest__grid {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .latest__col {
+    display: contents;
+  }
+
+  .latest__cta {
+    margin-top: 6rem;
+  }
+
+  .contact-cta__hero {
+    height: auto;
+    padding-bottom: 8rem;
+  }
+
+  .contact-cta__bg {
+    inset: 0;
+  }
+
+  .contact-cta__word {
+    display: none;
+  }
+
+  .contact-cta__header {
+    padding-top: 24rem;
+  }
+
+  .contact-cta__quote {
+    font-size: 1.6rem;
+  }
+
+  .contact-cta__quote--1 {
+    top: 4.4rem;
+    left: 3rem;
+    width: 20.1rem;
+  }
+
+  .contact-cta__quote--2 {
+    top: 13rem;
+    right: 3rem;
+    width: 22rem;
+  }
+
+  .contact-cta__media {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    height: auto;
+    margin: 4rem var(--gutter) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: none;
+  }
+
+  .contact-cta__card {
+    height: 44rem;
+    padding: 2rem;
+  }
+
+  .contact-cta__card-phone {
+    font-size: 5.6rem;
+  }
+
+  .contact-cta__card-mail {
+    font-size: 1.6rem;
+  }
+
+  .contact-cta__cta {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-top: -4rem;
+  }
+
+  .contact-cta__marquees {
+    margin-top: -3rem;
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .collections__number,
+  .collections__number::after,
+  .collections__name,
+  .collections__photo,
+  .contact-cta__quote {
+    transition: none;
+  }
+
+  .collections__link:hover .collections__number {
+    transform: none;
+  }
+}
