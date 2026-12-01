@@ -1,0 +1,114 @@
+/*
+ * Dibujo lineal del hero (HeroArt): trazo blanco fino y único, sin rellenos,
+ * por debajo del nombre. Al terminar la entrada del nombre los trazos se
+ * dibujan (stroke-dashoffset 1 → 0, escalonados: relieve, puente, iglesia) y
+ * las ondas del río derivan despacio. Con movimiento reducido quedan quietos.
+ */
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--white);
+  pointer-events: none;
+}
+
+.hero-art path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: var(--stroke-opacity, 0.3);
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-art [data-motif="relieve"] {
+  --stroke-opacity: 0.14;
+  --motif-delay: 0s;
+}
+
+.hero-art [data-motif="rio"] {
+  --stroke-opacity: 0.3;
+  --motif-delay: 0.2s;
+}
+
+.hero-art [data-motif="puente"] {
+  --stroke-opacity: 0.32;
+  --motif-delay: 0.5s;
+}
+
+.hero-art [data-motif="iglesia"] {
+  --stroke-opacity: 0.32;
+  --motif-delay: 0.9s;
+}
+
+.hero-art [data-motif="ribera"] {
+  --stroke-opacity: 0.2;
+  --motif-delay: 1.2s;
+}
+
+/* El banderín del campanario es el único trazo rojo. */
+.hero-art__accent {
+  color: var(--red);
+  --stroke-opacity: 0.9;
+}
+
+.hero-art__accent path {
+  stroke-width: 2;
+}
+
+/*
+ * En móvil la escena entera (orilla, puente, iglesia) se encoge y se centra
+ * para que quepan los dos motivos en el ancho; el relieve sigue a tamaño
+ * completo. Unidades del lienzo de 1600 × 900.
+ */
+@media (orientation: portrait), (orientation: landscape) and (width <= 960px) {
+  .hero-art__scene {
+    transform-box: view-box;
+    transform-origin: 800px 700px;
+    transform: translateY(40px) scale(0.27);
+  }
+
+  .hero-art [data-motif="ribera"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Sin dibujar hasta que arranque la entrada (Hero pone data-intro). */
+  html.js .hero-art path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.01;
+  }
+
+  html.js .hero[data-intro] .hero-art path {
+    animation: hero-art-draw 2.5s var(--ease-power1-out)
+      calc(var(--hero-art-delay, 1.5s) + var(--motif-delay, 0s) + var(--i, 0) * 0.04s) both;
+  }
+
+  .hero-art__river {
+    animation: hero-art-drift 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-art-draw {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-art-drift {
+  from {
+    transform: translateX(-30px);
+  }
+
+  to {
+    transform: translateX(30px);
+  }
+}

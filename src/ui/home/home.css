@@ -58,11 +58,21 @@
   text-align: center;
 }
 
-.hero__slogan {
+/* El texto va por encima del dibujo lineal (HeroArt), que ocupa todo el panel. */
+.hero__panel > :not(.hero-art) {
+  position: relative;
+}
+
+.hero__slogan,
+.hero__place {
   font-size: 2rem;
   line-height: 1.5;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+}
+
+.hero__place {
+  font-size: 1.6rem;
 }
 
 .hero__name {
@@ -618,6 +628,19 @@
 
   .hero__slogan {
     font-size: 1.6rem;
+  }
+
+  .hero__place {
+    font-size: 1.4rem;
+  }
+
+  /* En móvil, lugar y región en dos líneas, sin el punto medio. */
+  .hero__place span {
+    display: block;
+  }
+
+  .hero__place .hero__place-dot {
+    display: none;
   }
 
   .hero__name--wide {

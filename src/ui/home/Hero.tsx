@@ -7,6 +7,8 @@ import { FitText } from "../FitText";
 import { Marquee } from "../Marquee";
 import { REVEAL, SplitChars } from "../SplitReveal";
 import { useFitWords } from "../fitWords";
+import { HeroArt } from "./HeroArt";
+import "./hero-art.css";
 
 /**
  * Entrada medida en la referencia: el nombre crece letra por letra dentro de
@@ -23,6 +25,13 @@ const GHOSTS = [
   { scale: 0.6, rotate: -3.8, color: "blue" },
   { scale: 0.75, rotate: 2.3, color: "red" },
 ] as const;
+/**
+ * Los trazos del fondo (HeroArt) empiezan a dibujarse cuando el nombre ya
+ * creció letra por letra y el panel principal está abriendo.
+ */
+const LETTERS = "HolaEstereo".length;
+const ART_DELAY =
+  Math.max(REVEAL.duration + REVEAL.stagger * (LETTERS - 1), INTRO.panelsAt + GHOSTS.length * INTRO.panelGap) + 0.25;
 
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
@@ -72,7 +81,12 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={rootRef} className="hero" aria-labelledby="hero-title">
+    <section
+      ref={rootRef}
+      className="hero"
+      aria-labelledby="hero-title"
+      style={{ "--hero-art-delay": `${ART_DELAY}s` } as React.CSSProperties}
+    >
       <h1 id="hero-title" className="visually-hidden">
         {STATION.name} {STATION.frequency}
       </h1>
@@ -97,6 +111,7 @@ export function Hero() {
             />
           ))}
           <div className="hero__panel bg-blue">
+            <HeroArt />
             <p className="hero__slogan">{STATION.slogan}</p>
             <div className="hero__name hero__name--wide">
               <FitText text={STATION.name} />
@@ -106,6 +121,11 @@ export function Hero() {
               <FitText text="Estereo" />
             </div>
             <p className="hero__frequency">{STATION.frequency}</p>
+            <p className="hero__place">
+              <span>{STATION.city}</span>
+              <span className="hero__place-dot"> · </span>
+              <span>Occidente antioqueño</span>
+            </p>
           </div>
         </div>
       </div>
