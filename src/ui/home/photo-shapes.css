@@ -1,0 +1,134 @@
+/*
+ * PhotoShape: la foto recortada con su forma (clipPath) y, encima, el mismo
+ * trazo como contorno blanco fino, desplazado y algo girado, con un punto
+ * rojo. El contorno queda dibujado por defecto; quien lo use puede ocultarlo
+ * con stroke-dashoffset: var(--line-length) y dibujarlo a 0 (ver
+ * .collections__photo).
+ *
+ * El trazo usa vector-effect: non-scaling-stroke para quedar fino aunque el
+ * dibujo de 0 a 1 se estire al tamaño de la foto; con eso el navegador mide
+ * los guiones en píxeles de pantalla y pathLength deja de servir. Por eso
+ * cada forma trae su perímetro (--perimeter, en anchos de la forma, medido en
+ * el navegador con un 5 % de margen) y la forma es un contenedor: 100cqw es
+ * su ancho.
+ */
+
+.photo-shape {
+  --line-x: 1.2rem;
+  --line-y: -1.2rem;
+  --line-rotate: -2.5deg;
+  --dot-x: 100%;
+  --dot-y: 0%;
+  --perimeter: 4.5;
+  --line-length: calc(var(--perimeter) * 100cqw);
+  position: relative;
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+}
+
+/* Cada forma trae su proporción: las curvas están calculadas para ella. */
+.photo-shape--arco {
+  --perimeter: 4.45;
+  aspect-ratio: 3 / 4;
+  --dot-x: 100%;
+  --dot-y: 100%;
+}
+
+.photo-shape--ovalo {
+  --perimeter: 3.73;
+  aspect-ratio: 4 / 5;
+  --line-x: -1.2rem;
+  --line-rotate: 3deg;
+  --dot-x: 85.4%;
+  --dot-y: 14.6%;
+}
+
+.photo-shape--sello {
+  --perimeter: 6.24;
+  aspect-ratio: 4 / 5;
+  --line-x: 1.1rem;
+  --line-y: 1.1rem;
+  --line-rotate: 2deg;
+  --dot-x: 0%;
+  --dot-y: 100%;
+}
+
+/* La torre es esbelta: más angosta para no crecer demasiado en alto. */
+.photo-shape--torre {
+  --perimeter: 4.86;
+  width: 88%;
+  margin-inline: auto;
+  aspect-ratio: 3 / 5;
+  --line-x: -1.1rem;
+  --line-rotate: -2deg;
+  --dot-x: 50%;
+  --dot-y: 0%;
+}
+
+.photo-shape--ola {
+  --perimeter: 4.14;
+  aspect-ratio: 1;
+  --line-y: 1.2rem;
+  --line-rotate: 2.5deg;
+  --dot-x: 0%;
+  --dot-y: 8%;
+}
+
+/* Las definiciones del clipPath: sin caja, pero sin display: none (Firefox no lo aplicaría). */
+.photo-shape__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.photo-shape__clip {
+  position: absolute;
+  inset: 0;
+  background-color: var(--grey-bg);
+}
+
+.photo-shape__clip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-shape__line {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translate(var(--line-x), var(--line-y)) rotate(var(--line-rotate));
+}
+
+.photo-shape__line svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.photo-shape__line path {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--line-length) var(--line-length);
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+/* El acento rojo, en una esquina del contorno. */
+.photo-shape__dot {
+  position: absolute;
+  top: var(--dot-y);
+  left: var(--dot-x);
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background-color: var(--red);
+  transform: translate(-50%, -50%);
+}

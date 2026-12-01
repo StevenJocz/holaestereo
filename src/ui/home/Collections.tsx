@@ -8,6 +8,8 @@ import { SectionTitle } from "../SectionTitle";
 import { SplitReveal } from "../SplitReveal";
 import { Typewriter } from "../Typewriter";
 import { useFitWords } from "../fitWords";
+import { PhotoShape, shapeFor } from "./PhotoShape";
+import "./photo-shapes.css";
 
 type CollectionsProps = {
   categories: { slug: string; name: string }[];
@@ -27,7 +29,8 @@ function photosFor(slug: string, posts: PostCard[]): string[] {
  * La lista numerada de la referencia ("Collections") con las categorías de
  * noticias, a sangre sobre el azul de la marca. En hover el número se tapa
  * con un fondo que sube desde abajo, el nombre cambia de color y salen tres
- * fotos girando.
+ * fotos girando, recortadas con formas del pueblo (PhotoShape) y con su
+ * contorno de línea.
  */
 export function Collections({ categories, posts }: CollectionsProps) {
   const listRef = useRef<HTMLUListElement>(null);
@@ -52,9 +55,8 @@ export function Collections({ categories, posts }: CollectionsProps) {
               <span className="collections__photos" aria-hidden="true">
                 {photosFor(category.slug, posts).map((src, p) => (
                   <span key={p} className={`collections__photo collections__photo--${p + 1}`}>
-                    {/* Fotos remotas de la muestra; en la Fase 2 serán rutas locales de /media. */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt="" loading="lazy" decoding="async" />
+                    {/* Las formas siguen en ciclo por toda la lista: cada categoría estrena otras. */}
+                    <PhotoShape src={src} alt="" shape={shapeFor(i * 3 + p)} />
                   </span>
                 ))}
               </span>

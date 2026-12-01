@@ -195,23 +195,43 @@
   pointer-events: none;
 }
 
+/*
+ * Cada foto va recortada con su forma (PhotoShape, photo-shapes.css), que le
+ * da el alto. La posición horizontal se limita al ancho de la ventana: la
+ * lista está centrada, así que el borde derecho de la ventana queda a
+ * 50% + 50vw del borde izquierdo del nombre y el izquierdo a 50% − 50vw.
+ * --edge deja sitio para el giro, el contorno desplazado y la barra de
+ * desplazamiento.
+ */
 .collections__photo {
   --x: 0rem;
   --y: 0rem;
   --rotate: 0deg;
+  --left: 50%;
+  --w: 24rem;
+  --edge: 5rem;
+  --photo-delay: 0s;
   position: absolute;
   top: 50%;
-  left: 50%;
-  overflow: hidden;
-  background-color: var(--grey-bg);
+  left: clamp(
+    50% - 50vw - var(--x) + var(--edge),
+    var(--left),
+    50% + 50vw - var(--x) - var(--w) - var(--edge)
+  );
+  width: var(--w);
   transform: translate(var(--x), var(--y)) rotate(0deg) scale(0);
   transition: transform 0.3s var(--ease-power3-out);
 }
 
-.collections__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* El contorno se dibuja cuando la foto ya está arriba; al salir se borra rápido. */
+.collections__photo .photo-shape__line path {
+  stroke-dashoffset: var(--line-length);
+  transition: stroke-dashoffset 0.2s var(--ease-power1-out);
+}
+
+.collections__photo .photo-shape__dot {
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.2s var(--ease-power3-out);
 }
 
 /*
@@ -223,46 +243,45 @@
   --x: 6.2rem;
   --y: -20rem;
   --rotate: 7.8deg;
-  left: 100%;
-  width: 30rem;
-  aspect-ratio: 3 / 4;
+  --left: 100%;
+  --w: 30rem;
 }
 
 .collections__photo--2 {
   --x: -38.9rem;
   --y: -28.7rem;
   --rotate: -5.2deg;
-  left: 0;
-  width: 22rem;
-  aspect-ratio: 3 / 4;
+  --left: 0%;
+  --w: 22rem;
+  --photo-delay: 0.05s;
 }
 
 .collections__photo--3 {
   --x: -29.9rem;
   --y: 13rem;
   --rotate: 7.1deg;
-  left: 0;
-  width: 24rem;
-  aspect-ratio: 1;
+  --left: 0%;
+  --w: 24rem;
+  --photo-delay: 0.1s;
 }
 
 /* Elementos pares: las fotos salen hacia el lado contrario. */
 .collections__item--mirror .collections__photo--1 {
   --x: -36.2rem;
   --rotate: -7.8deg;
-  left: 0;
+  --left: 0%;
 }
 
 .collections__item--mirror .collections__photo--2 {
   --x: 16.9rem;
   --rotate: 5.2deg;
-  left: 100%;
+  --left: 100%;
 }
 
 .collections__item--mirror .collections__photo--3 {
   --x: 5.9rem;
   --rotate: -7.1deg;
-  left: 100%;
+  --left: 100%;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -285,14 +304,17 @@
   .collections__link:hover .collections__photo {
     transform: translate(var(--x), var(--y)) rotate(var(--rotate)) scale(1);
     transition-duration: 0.8s;
+    transition-delay: var(--photo-delay);
   }
 
-  .collections__link:hover .collections__photo--2 {
-    transition-delay: 0.05s;
+  .collections__link:hover .photo-shape__line path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.2s var(--ease-power1-out) calc(var(--photo-delay) + 0.45s);
   }
 
-  .collections__link:hover .collections__photo--3 {
-    transition-delay: 0.1s;
+  .collections__link:hover .photo-shape__dot {
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.4s var(--ease-power3-out) calc(var(--photo-delay) + 1.2s);
   }
 }
 
@@ -859,6 +881,13 @@
   .collections__name,
   .collections__photo,
   .contact-cta__quote {
+    transition: none;
+  }
+
+  .collections__photo .photo-shape__line path,
+  .collections__photo .photo-shape__dot,
+  .collections__link:hover .photo-shape__line path,
+  .collections__link:hover .photo-shape__dot {
     transition: none;
   }
 
