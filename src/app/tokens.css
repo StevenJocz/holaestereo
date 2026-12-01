@@ -1,0 +1,43 @@
+/*
+ * Tokens del sistema visual. Colores: los de Hola Estereo (medidos en
+ * holaestereo.com). Medidas, ritmo y movimiento: los de patriciafaure.com.
+ * Ver docs/reference-notes.md.
+ */
+:root {
+  --red: #fe0405; /* color principal de la marca */
+  --blue: #015daa; /* segundo campo de marca */
+  --black: #000000;
+  --white: #ffffff;
+  --ink: #222222; /* titulares y texto */
+  --footer: #111111;
+  --grey-bg: #e5e5e5; /* fondo de fotos mientras cargan */
+  --grey-meta: #656565;
+
+  /* Las variables --font-anton y --font-special-elite las define next/font en <html>. */
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-special-elite), "Courier New", monospace;
+
+  --ease-power3-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-power1-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --gutter: 2rem;
+  --header-height: 9rem;
+
+  /*
+   * Escala fluida: 1rem = 10px exactos al ancho de diseño (375, 1240 o 1440)
+   * y crece o encoge con el viewport.
+   */
+  --design-width: 375;
+}
+
+@media (width >= 768px) {
+  :root {
+    --design-width: 1240;
+  }
+}
+
+@media (width >= 1320px) {
+  :root {
+    --design-width: 1440;
+  }
+}

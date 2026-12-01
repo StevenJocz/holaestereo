@@ -1,0 +1,857 @@
+/*
+ * Estilos de los componentes de src/ui. Medidas en rem del sistema fluido
+ * (1rem = 10 px al ancho de diseño); ver docs/reference-notes.md.
+ */
+
+/* ---------- Barra de anuncio ---------- */
+
+.announcement {
+  position: relative;
+  padding: 0.5rem 2rem;
+  min-height: 28px;
+  background-color: var(--black);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.announcement__text {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.announcement__close {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  display: flex;
+}
+
+/* ---------- Cabecera ---------- */
+
+.site-header,
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  transform: translateY(var(--header-offset, 0px));
+  pointer-events: none;
+}
+
+.site-header {
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 0 var(--gutter);
+}
+
+.site-header__logo,
+.site-header__actions {
+  pointer-events: auto;
+}
+
+.site-header__logo {
+  flex-shrink: 0;
+  width: 5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* El logo (azul y rojo) necesita fondo blanco. */
+  background-color: var(--white);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.site-header__logo-image {
+  width: 80%;
+  aspect-ratio: 54 / 30;
+  background: url("/brand/logo.png") center / contain no-repeat;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+/* Menú: blanco con difference, como la referencia (negro sobre blanco, azul sobre amarillo). */
+.site-nav {
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  /* logo (2rem + 5rem) + 3rem a la izquierda; botón «En vivo» (7rem) + 2rem + 3rem a la derecha */
+  padding: 0 12rem 0 9rem;
+  color: var(--white);
+  mix-blend-mode: difference;
+}
+
+.site-nav__group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: auto;
+  position: relative;
+  top: -0.1rem;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 1rem 1rem 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0.045rem;
+  text-transform: uppercase;
+  transition: transform 0.3s var(--ease-power3-out);
+}
+
+.menu-toggle {
+  position: relative;
+  display: none;
+  flex: 0 0 auto;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background-color: var(--black);
+  color: var(--white);
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle__label {
+  display: block;
+  font-size: 1.6rem;
+  transform: rotate(2deg);
+}
+
+.menu-toggle__close {
+  position: absolute;
+  inset: 0;
+  width: 2rem;
+  height: 2rem;
+  margin: auto;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.6s var(--ease-power3-out),
+    transform 0.6s var(--ease-power3-out);
+}
+
+.site-header[data-open] .menu-toggle__close {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Panel del menú móvil */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15rem var(--gutter) 5.6rem;
+  background-color: var(--white);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.drawer[data-state="closed"] {
+  visibility: hidden;
+}
+
+.drawer__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.drawer__link {
+  display: block;
+  font-family: var(--font-display);
+  /* La referencia ajusta cada enlace al ancho (~7.3rem en 375); Anton es más ancha que Druk. */
+  font-size: 5.2rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-power1-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .drawer__link:hover {
+    color: var(--red);
+  }
+}
+
+@media (orientation: portrait), (orientation: landscape) and (width <= 960px) {
+  .site-header {
+    height: auto;
+    padding: 2rem var(--gutter);
+    align-items: flex-start;
+  }
+
+  .site-header__logo {
+    width: 7rem;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .site-header__actions {
+    gap: 1rem;
+  }
+}
+
+@media (orientation: landscape) and (width > 960px) {
+  .drawer {
+    display: none;
+  }
+}
+
+/* ---------- Botón «En vivo» ---------- */
+
+.live-player {
+  position: relative;
+  flex: 0 0 auto;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background-color: var(--red);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background-color 0.3s var(--ease-power3-out);
+}
+
+.live-player__label {
+  display: block;
+  font-size: 1.4rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  transform: rotate(-2.77deg);
+  white-space: nowrap;
+}
+
+.live-player__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--white);
+}
+
+.live-player[data-playing] .live-player__dot {
+  animation: live-pulse 1.2s var(--ease-power1-out) infinite;
+}
+
+.live-player:disabled {
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .live-player:not(:disabled):hover {
+    background-color: var(--black);
+  }
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.6);
+  }
+}
+
+/* ---------- Marquesina ---------- */
+
+.marquee {
+  --marquee-bg: var(--red);
+  --marquee-color: var(--white);
+  --marquee-rotate: -1deg;
+  display: block;
+  /* La banda girada sobresale unos píxeles: se recorta en horizontal, no en vertical. */
+  overflow-x: clip;
+  font-family: var(--font-display);
+  font-size: 12.8rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.marquee__band {
+  width: calc(100% + 0.4rem);
+  margin-inline: -0.2rem;
+  overflow: hidden;
+  background-color: var(--marquee-bg);
+  color: var(--marquee-color);
+  transform: rotate(var(--marquee-rotate));
+}
+
+/* La banda amarilla con texto rojo de la referencia pasa a azul con texto blanco. */
+.marquee--blue {
+  --marquee-bg: var(--blue);
+  --marquee-color: var(--white);
+  --marquee-rotate: 1deg;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 60s) linear infinite;
+}
+
+.marquee[data-reverse] .marquee__track {
+  animation-direction: reverse;
+}
+
+.marquee[data-paused="true"] .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4rem;
+  padding-inline-end: 4rem;
+}
+
+.marquee__item {
+  white-space: nowrap;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (orientation: portrait), (orientation: landscape) and (width <= 960px) {
+  .marquee {
+    font-size: 6.4rem;
+  }
+
+  .marquee__group {
+    gap: 3rem;
+    padding-inline-end: 3rem;
+  }
+}
+
+/* ---------- Revelado por letra ---------- */
+
+.split__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split__char {
+  display: inline-block;
+}
+
+/* Antes de animar, las letras esperan aplastadas (solo con JS y con movimiento permitido). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-split-reveal]:not([data-revealed]) .split__char {
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+  }
+}
+
+.section-title {
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Tarjeta de noticia ---------- */
+
+.post-card__link {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.post-card__media {
+  position: relative;
+  aspect-ratio: 340 / 490;
+  background-color: var(--grey-bg);
+}
+
+.post-card__image,
+.post-card__placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.post-card__image {
+  object-fit: cover;
+}
+
+.post-card__placeholder {
+  background-color: var(--red);
+}
+
+/* Disco blanco con el logo, que es azul y rojo. */
+.post-card__placeholder::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: url("/brand/logo.png") center / 70% auto no-repeat var(--white);
+}
+
+.post-card__category {
+  position: absolute;
+  top: 1.6rem;
+  left: 1.6rem;
+  font-size: 2rem;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--white);
+  mix-blend-mode: difference;
+}
+
+.post-card__corner {
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  opacity: 0;
+  border: 0 solid var(--ink);
+  transition:
+    opacity 0.3s var(--ease-power3-out),
+    transform 0.3s var(--ease-power3-out);
+}
+
+.post-card__corner--tl {
+  top: -0.7rem;
+  left: -0.7rem;
+  border-top-width: 1px;
+  border-left-width: 1px;
+  transform: translate(0.7rem, 0.7rem);
+}
+
+.post-card__corner--tr {
+  top: -0.7rem;
+  right: -0.7rem;
+  border-top-width: 1px;
+  border-right-width: 1px;
+  transform: translate(-0.7rem, 0.7rem);
+}
+
+.post-card__corner--bl {
+  bottom: -0.7rem;
+  left: -0.7rem;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+  transform: translate(0.7rem, -0.7rem);
+}
+
+.post-card__corner--br {
+  bottom: -0.7rem;
+  right: -0.7rem;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+  transform: translate(-0.7rem, -0.7rem);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post-card__link:hover .post-card__corner {
+    opacity: 1;
+    transform: none;
+  }
+
+  .post-card__link:hover .post-card__title {
+    color: var(--red);
+  }
+}
+
+.post-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.post-card__title {
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.24;
+  text-transform: uppercase;
+  transition: color 0.3s var(--ease-power1-out);
+}
+
+.post-card__date {
+  font-size: 1.3rem;
+  line-height: 1.24;
+  color: var(--grey-meta);
+}
+
+/* ---------- Pie ---------- */
+
+.site-footer {
+  background-color: var(--footer);
+  color: var(--white);
+  padding-top: 2rem;
+  overflow: hidden;
+}
+
+.site-footer__wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 13.5rem;
+}
+
+.site-footer__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 3rem;
+}
+
+.site-footer__block {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.site-footer__block-title {
+  font-size: 1rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.site-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.site-footer__list a {
+  transition: color 0.3s var(--ease-power1-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__list a:hover {
+    color: var(--red);
+  }
+}
+
+.site-footer__block--contact {
+  flex-basis: 100%;
+  gap: 2rem;
+}
+
+.site-footer__block--contact .site-footer__block-title {
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  line-height: 0.88;
+}
+
+.site-footer__block--contact .site-footer__list {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.5;
+  gap: 0.5rem;
+}
+
+.site-footer__block--contact a,
+.site-footer__plain {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-footer__dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--red);
+}
+
+.site-footer__circles {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2rem;
+}
+
+.site-footer__circle {
+  position: relative;
+  width: 29rem;
+  height: 29rem;
+  border-radius: 50%;
+  /* Negros en la referencia (sobre gris); aquí azul de marca sobre el pie #111. */
+  background-color: var(--blue);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transform: scale(0.92);
+  transition:
+    transform 0.6s var(--ease-power3-out),
+    background-color 0.3s var(--ease-power3-out);
+}
+
+.site-footer__circle-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 4rem;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  letter-spacing: 0.042rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.site-footer__circle-label .site-footer__dot {
+  transform: scale(0);
+  transition: transform 0.3s var(--ease-power3-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__circle:hover {
+    transform: scale(1);
+  }
+
+  .site-footer__circle:hover .site-footer__dot {
+    transform: scale(1);
+  }
+}
+
+.site-footer__legal {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 3rem 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.site-footer__legal-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 6rem;
+}
+
+.site-footer__wordmark {
+  position: relative;
+}
+
+.fit-text {
+  width: max-content;
+  font-family: var(--font-display);
+  font-size: 20rem;
+  line-height: 0.88;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site-footer__mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 23rem;
+  height: 23rem;
+  border-radius: 50%;
+  background-color: var(--red);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  transform: translate(-30%, -45%);
+}
+
+.site-footer__mark-text {
+  font-family: var(--font-display);
+  font-size: 5.6rem;
+  line-height: 1;
+  transform: rotate(-2.77deg);
+}
+
+@media (orientation: portrait), (orientation: landscape) and (width <= 960px) {
+  .site-footer {
+    padding-top: 6rem;
+  }
+
+  .site-footer__wrapper {
+    gap: 0;
+  }
+
+  .site-footer__top {
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+    text-align: center;
+  }
+
+  .site-footer__nav {
+    flex-direction: column;
+    align-items: center;
+    order: 1;
+  }
+
+  .site-footer__block {
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .site-footer__circles {
+    flex-direction: column;
+    align-items: center;
+    order: 2;
+  }
+
+  .site-footer__legal {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 6rem;
+  }
+
+  .site-footer__legal-group {
+    justify-content: center;
+  }
+
+  .site-footer__mark {
+    width: 9rem;
+    height: 9rem;
+  }
+
+  .site-footer__mark-text {
+    font-size: 2.2rem;
+  }
+}
+
+/* ---------- Cursor ---------- */
+
+.cursor__dot,
+.cursor__corner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cursor__dot {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: var(--red);
+}
+
+.cursor__corner {
+  width: 8px;
+  height: 8px;
+  mix-blend-mode: difference;
+}
+
+.cursor__corner::before,
+.cursor__corner::after {
+  content: "";
+  position: absolute;
+  background-color: var(--white);
+}
+
+.cursor__corner::before {
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.cursor__corner::after {
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.cursor__corner--tl::before,
+.cursor__corner--bl::before {
+  left: 0;
+}
+
+.cursor__corner--tr::before,
+.cursor__corner--br::before {
+  right: 0;
+}
+
+.cursor__corner--tl::after,
+.cursor__corner--tr::after {
+  top: 0;
+}
+
+.cursor__corner--bl::after,
+.cursor__corner--br::after {
+  bottom: 0;
+}
+
+/* ---------- Movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation-play-state: paused;
+  }
+
+  .live-player[data-playing] .live-player__dot {
+    animation: none;
+  }
+
+  .cursor {
+    display: none;
+  }
+
+  .site-nav__link,
+  .menu-toggle__close,
+  .site-footer__circle,
+  .site-footer__circle-label .site-footer__dot,
+  .post-card__corner,
+  .post-card__title,
+  .site-footer__list a,
+  .drawer__link {
+    transition: none;
+  }
+}
