@@ -116,6 +116,8 @@ export function Footer() {
           </div>
         </div>
       </div>
+      {/* Hueco para que la barra fija del reproductor no tape el final del pie. */}
+      <div className="player-spacer" aria-hidden="true" />
     </footer>
   );
 }

@@ -4,9 +4,12 @@ import { AnnouncementBar } from "@/ui/AnnouncementBar";
 import { Cursor } from "@/ui/Cursor";
 import { Footer } from "@/ui/Footer";
 import { Header } from "@/ui/Header";
+import { PlayerBar } from "@/ui/player/PlayerBar";
+import { PlayerProvider } from "@/ui/player/PlayerProvider";
 import { SmoothScroll } from "@/ui/SmoothScroll";
 import "./globals.css";
 import "@/ui/ui.css";
+import "@/ui/player/player.css";
 
 // Anton sustituye a Druk Condensed (de pago) en los titulares.
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
@@ -32,12 +35,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: markJs }} />
       </head>
       <body>
-        <SmoothScroll>
-          <AnnouncementBar />
-          <Header streamUrl={process.env.STREAM_URL || undefined} />
-          <main>{children}</main>
-          <Footer />
-        </SmoothScroll>
+        {/* El reproductor vive en el layout raíz, fuera de {children}: al navegar no se desmonta y el audio sigue. */}
+        <PlayerProvider streamUrl={process.env.STREAM_URL || undefined}>
+          <SmoothScroll>
+            <AnnouncementBar />
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </SmoothScroll>
+          <PlayerBar />
+        </PlayerProvider>
         <Cursor />
       </body>
     </html>

@@ -28,3 +28,13 @@ export const STATION = {
   whatsapp: "320 612 7633",
   whatsappUrl: "https://wa.me/573206127633",
 } as const;
+
+/**
+ * Bloque «Al aire» del reproductor. Sin parrilla en la base de datos todavía,
+ * muestra el lema de la emisora; la Fase 2 lo conecta con Programación.
+ */
+export const ON_AIR = {
+  label: "Al aire",
+  title: STATION.slogan,
+  detail: `Desde ${STATION.city}`,
+} as const;

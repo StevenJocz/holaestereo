@@ -1,0 +1,437 @@
+/*
+ * Reproductor persistente: barra oscura fija abajo, como la imagen de
+ * referencia, con los acentos rojos de Hola Estereo en lugar del amarillo.
+ */
+
+:root {
+  --player-height: 7.2rem;
+  --player-bottom: calc(1.6rem + env(safe-area-inset-bottom, 0px));
+  --player-line: rgb(255 255 255 / 0.22);
+}
+
+.player {
+  position: fixed;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: var(--player-bottom);
+  /* Debajo de la cabecera (100-101) y del menú móvil a pantalla completa (99). */
+  z-index: 98;
+  max-width: 136rem;
+  height: var(--player-height);
+  margin-inline: auto;
+  padding: 0 1.6rem 0 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  border-radius: 1.6rem;
+  background-color: var(--footer);
+  color: var(--white);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 1.2rem 3.2rem rgb(0 0 0 / 0.35);
+  font-family: var(--font-mono);
+  line-height: 1.2;
+}
+
+.player p {
+  margin: 0;
+}
+
+.player__icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Emisora ---------- */
+
+.player__station {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.player__logo {
+  flex-shrink: 0;
+  width: 4.8rem;
+  aspect-ratio: 1;
+  border-radius: 1rem;
+  /* El logo (azul y rojo) necesita fondo blanco, como en la cabecera. */
+  background-color: var(--white);
+  display: grid;
+  place-items: center;
+}
+
+.player__logo-image {
+  width: 82%;
+  aspect-ratio: 54 / 30;
+  background: url("/brand/logo.png") center / contain no-repeat;
+}
+
+.player__name {
+  min-width: 0;
+}
+
+.player__title {
+  font-size: 1.6rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  font-size: 1.2rem;
+  color: rgb(255 255 255 / 0.7);
+  white-space: nowrap;
+}
+
+.player__live-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background-color: var(--red);
+}
+
+.player[data-status="playing"] .player__live-dot {
+  animation: live-pulse 1.2s var(--ease-power1-out) infinite;
+}
+
+/* ---------- Play / pausa ---------- */
+
+.player__toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 50%;
+  background-color: var(--red);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 0.3s var(--ease-power3-out),
+    color 0.3s var(--ease-power3-out);
+}
+
+.player__toggle .player__icon {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.player__toggle:disabled {
+  background-color: rgb(255 255 255 / 0.12);
+  color: rgb(255 255 255 / 0.45);
+  cursor: not-allowed;
+}
+
+.player__spinner {
+  position: absolute;
+  inset: -0.4rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--red);
+  animation: player-spin 0.9s linear infinite;
+}
+
+@keyframes player-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Al aire ---------- */
+
+.player__on-air {
+  /* «Al aire» no se recorta: si falta sitio, cede la onda. */
+  flex: 0 0 auto;
+  min-width: 0;
+  padding-left: 2.4rem;
+  border-left: 1px solid var(--player-line);
+}
+
+.player__on-air-title,
+.player__on-air-detail {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player__on-air-title {
+  font-size: 1.4rem;
+}
+
+.player__on-air-label {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.player__on-air-detail {
+  margin-top: 0.4rem;
+  font-size: 1.2rem;
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* ---------- Onda ---------- */
+
+.player__wave {
+  /* Ocupa el hueco central y se centra en él, como en la referencia. */
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+  height: 3.6rem;
+}
+
+.player__wave span {
+  flex-shrink: 0;
+  width: 0.3rem;
+  height: var(--h);
+  border-radius: 0.2rem;
+  background-color: rgb(255 255 255 / 0.3);
+  transform-origin: 50% 50%;
+  animation: player-wave 0.95s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.11s);
+  animation-play-state: paused;
+  transition: background-color 0.3s var(--ease-power3-out);
+}
+
+.player__wave span:nth-child(3n) {
+  animation-duration: 0.8s;
+}
+
+.player__wave span:nth-child(3n + 1) {
+  animation-duration: 1.15s;
+}
+
+.player[data-status="playing"] .player__wave span {
+  background-color: var(--red);
+  animation-play-state: running;
+}
+
+@keyframes player-wave {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- Volumen ---------- */
+
+.player__volume {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.player__icon-button {
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  transition:
+    background-color 0.3s var(--ease-power3-out),
+    color 0.3s var(--ease-power3-out);
+}
+
+.player__slider {
+  width: 12rem;
+  height: 2rem;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.player__slider::-webkit-slider-runnable-track {
+  height: 0.4rem;
+  border-radius: 0.2rem;
+  background: linear-gradient(to right, var(--red) var(--fill), rgb(255 255 255 / 0.25) var(--fill));
+}
+
+.player__slider::-moz-range-track {
+  height: 0.4rem;
+  border-radius: 0.2rem;
+  background: linear-gradient(to right, var(--red) var(--fill), rgb(255 255 255 / 0.25) var(--fill));
+}
+
+.player__slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: -0.5rem;
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--white);
+}
+
+.player__slider::-moz-range-thumb {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--white);
+}
+
+/* ---------- WhatsApp, Programación y menú ---------- */
+
+.player__whatsapp {
+  box-shadow: inset 0 0 0 1px var(--player-line);
+}
+
+.player__schedule {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  height: 4rem;
+  padding: 0 1.8rem;
+  border-radius: 2rem;
+  box-shadow: inset 0 0 0 1px var(--player-line);
+  font-size: 1.3rem;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s var(--ease-power3-out),
+    color 0.3s var(--ease-power3-out);
+}
+
+.player__schedule .player__icon {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.player__menu {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: -1.2rem;
+}
+
+.player__menu-list {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 1.6rem);
+  min-width: 24rem;
+  padding: 0.8rem;
+  border-radius: 1.2rem;
+  background-color: var(--footer);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 1.2rem 3.2rem rgb(0 0 0 / 0.35);
+}
+
+.player__menu-list[hidden] {
+  display: none;
+}
+
+.player__menu-item {
+  display: block;
+  padding: 1.2rem 1.4rem;
+  border-radius: 0.8rem;
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+
+.player__menu-item:hover,
+.player__menu-item:focus-visible {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+.player__menu-mobile {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .player__toggle:not(:disabled):hover {
+    background-color: var(--white);
+    color: var(--red);
+  }
+
+  .player__icon-button:hover,
+  .player__schedule:hover {
+    background-color: var(--white);
+    color: var(--black);
+  }
+}
+
+/* Hueco al final del pie para que la barra no lo tape. */
+.player-spacer {
+  height: calc(var(--player-height) + var(--player-bottom) + 1.6rem);
+}
+
+/* ---------- Móvil: logo, nombre, play/pausa, silenciar y menú ---------- */
+
+@media (width < 768px) {
+  :root {
+    --player-height: 6.4rem;
+    --player-bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .player {
+    left: 1.2rem;
+    right: 1.2rem;
+    gap: 1.2rem;
+    padding: 0 0.8rem;
+    border-radius: 1.4rem;
+  }
+
+  .player__station {
+    flex: 1 1 auto;
+    gap: 1rem;
+  }
+
+  .player__logo {
+    width: 4.4rem;
+  }
+
+  .player__on-air,
+  .player__wave,
+  .player__slider,
+  .player__whatsapp,
+  .player__schedule {
+    display: none;
+  }
+
+  .player__toggle {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+
+  .player__icon-button {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .player__menu {
+    margin-left: -0.8rem;
+  }
+
+  .player__menu-mobile {
+    display: list-item;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player__wave span,
+  .player[data-status="playing"] .player__live-dot {
+    animation: none;
+  }
+
+  .player__spinner {
+    animation: none;
+    border-color: var(--red);
+    opacity: 0.6;
+  }
+}

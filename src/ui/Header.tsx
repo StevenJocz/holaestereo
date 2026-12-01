@@ -17,7 +17,7 @@ const DRAWER = { clip: 1.2, linkGap: 0.07, toggle: 0.6 } as const;
  * el menú, que va en blanco con `mix-blend-mode: difference` para leerse sobre
  * cualquier fondo. En móvil el menú pasa a un panel a pantalla completa.
  */
-export function Header({ streamUrl }: { streamUrl?: string }) {
+export function Header() {
   const [open, setOpen] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -130,7 +130,7 @@ export function Header({ streamUrl }: { streamUrl?: string }) {
           <span className="site-header__logo-image" aria-hidden="true" />
         </Link>
         <div className="site-header__actions">
-          <LivePlayer streamUrl={streamUrl} />
+          <LivePlayer />
           <button
             type="button"
             className="menu-toggle"

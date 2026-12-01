@@ -1,28 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
-type LivePlayerProps = {
-  /** URL del stream de audio (variable STREAM_URL). Sin ella el botón muestra «Pronto». */
-  streamUrl?: string;
-};
+import { usePlayer } from "./player/PlayerProvider";
 
 /**
- * Botón redondo rojo fijo en la cabecera. Con stream, reproduce o pausa la
- * emisora; sin stream, queda deshabilitado con «Pronto».
+ * Botón redondo rojo fijo en la cabecera. Controla el reproductor global (el
+ * mismo que la barra inferior); sin stream, queda deshabilitado con «Pronto».
  */
-export function LivePlayer({ streamUrl }: LivePlayerProps) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState(false);
+export function LivePlayer() {
+  const { status, available, toggle } = usePlayer();
 
-  useEffect(() => {
-    return () => {
-      audioRef.current?.pause();
-      audioRef.current = null;
-    };
-  }, []);
-
-  if (!streamUrl) {
+  if (!available) {
     return (
       <button type="button" className="live-player" disabled aria-label="Transmisión en vivo: pronto">
         <span className="live-player__label">Pronto</span>
@@ -30,32 +17,15 @@ export function LivePlayer({ streamUrl }: LivePlayerProps) {
     );
   }
 
-  const toggle = async () => {
-    if (!audioRef.current) {
-      audioRef.current = new Audio(streamUrl);
-      audioRef.current.preload = "none";
-    }
-    const audio = audioRef.current;
-    if (playing) {
-      audio.pause();
-      setPlaying(false);
-      return;
-    }
-    try {
-      await audio.play();
-      setPlaying(true);
-    } catch {
-      setPlaying(false);
-    }
-  };
+  const active = status === "loading" || status === "playing";
 
   return (
     <button
       type="button"
       className="live-player"
-      data-playing={playing ? "true" : undefined}
-      aria-pressed={playing}
-      aria-label={playing ? "Pausar la transmisión en vivo" : "Escuchar la transmisión en vivo"}
+      data-playing={status === "playing" ? "true" : undefined}
+      aria-pressed={active}
+      aria-label={active ? "Pausar la transmisión en vivo" : "Escuchar la transmisión en vivo"}
       onClick={toggle}
     >
       <span className="live-player__dot" aria-hidden="true" />
