@@ -30,7 +30,7 @@ Copia `.env.example` a `.env.local`.
 | Variable | Para qué |
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL. Sin ella, en desarrollo se usa PGlite; en producción la aplicación falla |
-| `STREAM_URL` | URL del stream de audio del reproductor «En vivo». Si falta, el botón muestra «Pronto» |
+| `STREAM_URL` | Stream de origen del reproductor «En vivo» (Shoutcast/Icecast, http o https). Solo lo usa el servidor, que lo reenvía en `/api/radio/stream`. Si falta, usa `https://server1.intermediacolombia.com:8004/stream`, el de holaestereo.com |
 
 ## Notas sobre Next.js 16.4.6
 

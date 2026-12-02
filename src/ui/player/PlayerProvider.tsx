@@ -8,7 +8,7 @@ export type Player = {
   status: PlayerStatus;
   volume: number;
   muted: boolean;
-  /** Hay stream configurado (STREAM_URL). Sin él, todo queda en «Pronto». */
+  /** Hay stream configurado. Sin él, todo queda en «Pronto». */
   available: boolean;
   nowPlaying: string | null;
   toggle(): void;

@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {/* El reproductor vive en el layout raíz, fuera de {children}: al navegar no se desmonta y el audio sigue. */}
-        <PlayerProvider streamUrl={process.env.STREAM_URL || "/api/radio/stream"}>
+        <PlayerProvider streamUrl="/api/radio/stream">
           <SmoothScroll>
             <AnnouncementBar />
             <Header />
