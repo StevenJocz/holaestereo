@@ -1,0 +1,35 @@
+[
+  {
+    "id": 101,
+    "date_gmt": "2025-03-10T15:00:00",
+    "slug": "capturan-en-medellin",
+    "link": "https://www.holaestereo.com/judiciales/capturan-en-medellin/",
+    "title": { "rendered": "Medell&#237;n &#8211; hoy &amp; ma&#241;ana" },
+    "excerpt": { "rendered": "<p>Resumen &#8211; corto</p>" },
+    "content": { "rendered": "<p>Hola</p><img src=\"https://www.holaestereo.com/wp-content/uploads/2025/03/a.jpg\" srcset=\"https://www.holaestereo.com/wp-content/uploads/2025/03/a-300x200.jpg 300w, https://www.holaestereo.com/wp-content/uploads/2025/03/a.jpg 600w\">" },
+    "categories": [3],
+    "featured_media": 900
+  },
+  {
+    "id": 102,
+    "date_gmt": "2025-03-11T10:00:00",
+    "slug": "sin-imagen",
+    "link": "https://www.holaestereo.com/judiciales/sin-imagen/",
+    "title": { "rendered": "Sin imagen" },
+    "excerpt": { "rendered": "" },
+    "content": { "rendered": "<p>Texto</p>" },
+    "categories": [3],
+    "featured_media": 0
+  },
+  {
+    "id": 103,
+    "date_gmt": "2025-03-12T10:00:00",
+    "slug": "video-del-dia",
+    "link": "https://www.holaestereo.com/videos/video-del-dia/",
+    "title": { "rendered": "Video del d&#237;a" },
+    "excerpt": { "rendered": "<p>Mira</p>" },
+    "content": { "rendered": "<iframe src=\"https://www.youtube.com/embed/abc\"></iframe>" },
+    "categories": [5],
+    "featured_media": 0
+  }
+]
