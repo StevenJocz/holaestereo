@@ -1,4 +1,4 @@
-import { and, count, desc, eq, ne } from "drizzle-orm";
+import { and, count, desc, eq, inArray, ne } from "drizzle-orm";
 import { schema, type Db } from "@/lib/db";
 import type { PostCard } from "@/lib/types";
 import { sanitizeHtml } from "@/lib/sanitize";
@@ -9,6 +9,19 @@ export type PostFull = PostCard & { contentHtml: string };
 export const NAV_CATEGORIES = ["judiciales", "deportes", "entretenimiento", "musica", "tecnologia"] as const;
 
 const { posts, categories, media, pages } = schema;
+
+/** WordPress guarda los nombres sin tilde; el sitio los muestra bien escritos. */
+const DISPLAY_NAMES: Record<string, string> = {
+  musica: "Música",
+  tecnologia: "Tecnología",
+  galerias: "Galerías",
+};
+const fixName = <T extends { slug?: string; categorySlug?: string; name?: string; categoryName?: string }>(row: T): T => {
+  const slug = row.categorySlug ?? row.slug ?? "";
+  const display = DISPLAY_NAMES[slug];
+  if (!display) return row;
+  return "categoryName" in row ? { ...row, categoryName: display } : { ...row, name: display };
+};
 
 const cardColumns = {
   title: posts.title,
@@ -37,16 +50,20 @@ export async function listCategories(db: Db): Promise<{ slug: string; name: stri
     .where(ne(categories.slug, "uncategorized"))
     .groupBy(categories.id)
     .orderBy(categories.name);
-  return rows.map((r) => ({ ...r, count: Number(r.count) }));
+  return rows.map((r) => fixName({ ...r, count: Number(r.count) }));
 }
 
 export async function listPosts(
   db: Db,
-  opts: { categorySlug?: string; page?: number; pageSize?: number } = {},
+  opts: { categorySlug?: string; categorySlugs?: readonly string[]; page?: number; pageSize?: number } = {},
 ): Promise<{ items: PostCard[]; total: number; pages: number }> {
   const pageSize = Math.max(1, opts.pageSize ?? 12);
   const page = Number.isFinite(opts.page) && (opts.page as number) >= 1 ? Math.floor(opts.page as number) : 1;
-  const where = opts.categorySlug ? eq(categories.slug, opts.categorySlug) : undefined;
+  const where = opts.categorySlug
+    ? eq(categories.slug, opts.categorySlug)
+    : opts.categorySlugs
+      ? inArray(categories.slug, [...opts.categorySlugs])
+      : undefined;
 
   const [{ n }] = await db
     .select({ n: count() })
@@ -59,11 +76,12 @@ export async function listPosts(
     .orderBy(desc(posts.publishedAt), desc(posts.id))
     .limit(pageSize)
     .offset((page - 1) * pageSize);
-  return { items, total, pages: Math.max(1, Math.ceil(total / pageSize)) };
+  return { items: items.map(fixName), total, pages: Math.max(1, Math.ceil(total / pageSize)) };
 }
 
-export function latestPosts(db: Db, n: number): Promise<PostCard[]> {
-  return cardQuery(db).orderBy(desc(posts.publishedAt), desc(posts.id)).limit(n);
+export async function latestPosts(db: Db, n: number): Promise<PostCard[]> {
+  const rows = await cardQuery(db).orderBy(desc(posts.publishedAt), desc(posts.id)).limit(n);
+  return rows.map(fixName);
 }
 
 export async function getPost(db: Db, categorySlug: string, slug: string): Promise<PostFull | null> {
@@ -74,7 +92,7 @@ export async function getPost(db: Db, categorySlug: string, slug: string): Promi
     .leftJoin(media, eq(posts.featuredMediaId, media.id))
     .where(and(eq(categories.slug, categorySlug), eq(posts.slug, slug)))
     .limit(1);
-  return row ? { ...row, contentHtml: sanitizeHtml(row.contentHtml) } : null;
+  return row ? fixName({ ...row, contentHtml: sanitizeHtml(row.contentHtml) }) : null;
 }
 
 export async function getPage(db: Db, slug: string): Promise<{ title: string; contentHtml: string } | null> {
@@ -88,5 +106,5 @@ export async function getCategory(db: Db, slug: string): Promise<{ slug: string;
     .from(categories)
     .where(eq(categories.slug, slug))
     .limit(1);
-  return row ?? null;
+  return row ? fixName(row) : null;
 }

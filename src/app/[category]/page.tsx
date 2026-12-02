@@ -1,9 +1,12 @@
 import { notFound } from "next/navigation";
-import { categoryBySlug } from "@/lib/news";
+import { NAV_CATEGORIES } from "@/lib/content";
+import { parsePage } from "@/lib/params";
 import { NewsIndex } from "@/ui/news/NewsIndex";
+
+export const dynamic = "force-dynamic";
+
 export default async function Page({ params, searchParams }: { params: Promise<{ category: string }>; searchParams: Promise<{ pagina?: string }> }) {
-  const category = categoryBySlug((await params).category);
-  if (!category) notFound();
-  const raw = Number((await searchParams).pagina ?? 1);
-  return <NewsIndex category={category} page={Number.isSafeInteger(raw) && raw > 0 ? Math.min(raw, 1000) : 1} />;
+  const { category } = await params;
+  if (!(NAV_CATEGORIES as readonly string[]).includes(category)) notFound();
+  return <NewsIndex category={category} page={parsePage((await searchParams).pagina)} />;
 }

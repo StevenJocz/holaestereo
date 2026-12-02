@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractVideo } from "../src/lib/news";
+import { extractVideo } from "@/lib/video";
 
 describe("videos del archivo de la emisora", () => {
   it("reconoce una inserción de YouTube y conserva solo su identificador", () => {
@@ -10,5 +10,11 @@ describe("videos del archivo de la emisora", () => {
   });
   it("rechaza iframes y archivos de sitios desconocidos", () => {
     expect(extractVideo('<iframe src="https://youtube.com.ejemplo.test/embed/Zr13y4PNRFs"></iframe><video src="https://ejemplo.test/video.mp4"></video>')).toBeNull();
+  });
+});
+
+describe("videos migrados", () => {
+  it("reconoce archivos locales en /media", () => {
+    expect(extractVideo('<video><source src="/media/2025/09/video.mp4"></video>')).toEqual({ kind: "file", url: "/media/2025/09/video.mp4" });
   });
 });

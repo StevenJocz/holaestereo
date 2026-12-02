@@ -1,4 +1,6 @@
-import { SAMPLE_ABOUT, SAMPLE_CATEGORIES, SAMPLE_POSTS } from "@/lib/sample-content";
+import { getDb } from "@/lib/db";
+import { latestPosts, listCategories, listPosts, NAV_CATEGORIES } from "@/lib/content";
+import { ABOUT_TEXT } from "@/lib/site";
 import { About } from "@/ui/home/About";
 import { Backstage } from "@/ui/home/Backstage";
 import { Collections } from "@/ui/home/Collections";
@@ -10,18 +12,27 @@ import { WordsHighlight } from "@/ui/home/WordsHighlight";
 import { Voices } from "@/ui/home/Voices";
 import "@/ui/home/home.css";
 
-/** Portada. En la Fase 1 lee el contenido de muestra; la Fase 2 lo cambia por la base de datos. */
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const db = await getDb();
+  const [cats, latest, pool] = await Promise.all([
+    listCategories(db),
+    latestPosts(db, 6),
+    listPosts(db, { categorySlugs: NAV_CATEGORIES, pageSize: 40 }),
+  ]);
+  const categories = NAV_CATEGORIES.map((slug) => cats.find((c) => c.slug === slug)).filter((c) => !!c);
+  const withImage = pool.items.filter((p) => p.imagePath);
   return (
     <>
       <Hero />
       <SignalInterlude />
-      <Collections categories={SAMPLE_CATEGORIES} posts={SAMPLE_POSTS} />
-      <Backstage imagePath={SAMPLE_POSTS[3]?.imagePath ?? null} />
+      <Collections categories={categories} posts={pool.items} />
+      <Backstage imagePath={withImage[3]?.imagePath ?? withImage[0]?.imagePath ?? null} />
       <WordsHighlight />
-      <About text={SAMPLE_ABOUT} />
+      <About text={ABOUT_TEXT} />
       <Voices />
-      <LatestNews posts={SAMPLE_POSTS.slice(0, 6)} />
+      <LatestNews posts={latest} />
       <ContactCta />
     </>
   );

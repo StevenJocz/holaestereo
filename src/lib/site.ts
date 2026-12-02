@@ -38,3 +38,7 @@ export const ON_AIR = {
   title: STATION.slogan,
   detail: `Desde ${STATION.city}`,
 } as const;
+
+/** Texto de «Quiénes somos» de la portada (la página de WordPress no tiene cuerpo). */
+export const ABOUT_TEXT =
+  "Hola Estereo en vivo, Alegre y Popular, desde Santa Fe de Antioquia, Colombia, con la mejor música para todo el oriente antioqueño: tu emisora favorita.";
