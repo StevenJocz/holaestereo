@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "migrate:wp": "tsx scripts/migrate-wp.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.16",
