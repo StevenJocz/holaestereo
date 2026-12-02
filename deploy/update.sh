@@ -3,6 +3,9 @@ set -Eeuo pipefail
 
 # Se ejecuta en el checkout dedicado del servidor, con .env y .env.docker locales.
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+mkdir -p /var/lib/holaestereo
+exec > >(tee -a /var/lib/holaestereo/deploy.log) 2>&1
+echo "=== $(date -u +%FT%TZ) deploy uid=$(id -u) ==="
 exec 9>/var/lock/holaestereo-deploy.lock
 flock -w 900 9 || { echo 'Otro despliegue no terminó en 15 min.' >&2; exit 1; }
 
@@ -33,6 +36,7 @@ docker compose up -d --no-deps holaestereo-web
 health=starting
 for _ in $(seq 1 60); do
   health=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' holaestereo-web 2>/dev/null || echo missing)
+  echo "health=$health"
   [[ $health == healthy ]] && break
   sleep 3
 done
