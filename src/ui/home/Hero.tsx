@@ -33,6 +33,21 @@ const LETTERS = "HolaEstereo".length;
 const ART_DELAY =
   Math.max(REVEAL.duration + REVEAL.stagger * (LETTERS - 1), INTRO.panelsAt + GHOSTS.length * INTRO.panelGap) + 0.25;
 
+/** Un pequeño guiño al signo y las ondas del logotipo, manteniendo el nombre como texto. */
+function BrandAccent() {
+  return (
+    <svg className="hero__accent" viewBox="0 0 125 120" aria-hidden="true" focusable="false">
+      <g data-part="waves" fill="none" stroke="#fff" strokeLinecap="round" strokeWidth="9">
+        <path d="M5 25c17 4 26 19 24 35M9 13c24 5 39 26 36 49M13 2c32 6 51 33 47 62" />
+      </g>
+      <g data-part="exclamation" fill="#fe0405" transform="translate(17 0) scale(1.08)">
+        <path d="M61 80c4-25 15-56 27-68 6-6 13-8 15-2 1 3-1 7-5 12C85 39 78 58 72 81c-2 9-12 9-11-1Z" />
+        <ellipse cx="57" cy="103" rx="14" ry="11" transform="rotate(-43 57 103)" />
+      </g>
+    </svg>
+  );
+}
+
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -111,13 +126,20 @@ export function Hero() {
             />
           ))}
           <div className="hero__panel bg-blue">
+            <div className="hero__portraits" aria-hidden="true">
+              <div className="hero__portrait hero__portrait--first" />
+              <div className="hero__portrait hero__portrait--second" />
+              <div className="hero__portrait hero__portrait--third" />
+              <div className="hero__portrait hero__portrait--larry" />
+            </div>
             <HeroArt />
             <p className="hero__slogan">{STATION.slogan}</p>
             <div className="hero__name hero__name--wide">
-              <FitText text={STATION.name} />
+              <div className="hero__hola"><div className="hero__hola-word"><FitText text="Hola" className="hero__hola-text" /></div><BrandAccent /></div>
+              <div className="hero__estereo"><FitText text="Estereo" /></div>
             </div>
             <div className="hero__name hero__name--stacked">
-              <FitText text="Hola" />
+              <div className="hero__hola"><div className="hero__hola-word"><FitText text="Hola" className="hero__hola-text" /></div><BrandAccent /></div>
               <FitText text="Estereo" />
             </div>
             <p className="hero__frequency">{STATION.frequency}</p>

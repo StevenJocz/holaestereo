@@ -1,60 +1,39 @@
 import { STATION } from "@/lib/site";
-import { CtaBadge } from "../CtaBadge";
 import { Marquee } from "../Marquee";
-import { SplitReveal } from "../SplitReveal";
-import { Typewriter } from "../Typewriter";
+import { HeroArt } from "./HeroArt";
 
-/**
- * Bloque de pauta con la forma del "Book / Preorder" de la referencia: panel
- * negro con el título, dos notas giradas en máquina de escribir (WhatsApp y
- * correo), una tarjeta azul con los datos de contacto, la palabra gigante a
- * los lados y dos marquesinas al pie.
- */
+/** Contacto comercial con los canales publicados por la emisora. */
 export function ContactCta() {
-  const mail = `mailto:${STATION.email}`;
-
   return (
-    <section className="contact-cta">
-      <div className="contact-cta__hero">
-        <div className="contact-cta__bg bg-black" />
-        <p className="contact-cta__word title-2xl" aria-hidden="true">
-          <span>Pau</span>
-          <span>ta</span>
-        </p>
-
-        <div className="contact-cta__header">
-          <SplitReveal
-            text="¿Quieres pautar con nosotros?"
-            as="h2"
-            fit
-            className="contact-cta__title title-lg"
-          />
+    <section className="contact-cta" aria-labelledby="contact-title">
+      <div className="pauta-panel">
+        <div className="pauta-panel__landscape" aria-hidden="true">
+          <HeroArt />
+          <svg className="pauta-panel__clouds" viewBox="0 0 1000 240" focusable="false">
+            <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M95 90c5-18 27-23 39-8 9-24 42-24 52-2 20-3 33 10 30 23H95c-12-2-12-12 0-13ZM730 58c4-14 22-18 32-6 7-19 34-19 42-2 16-2 26 8 24 18h-98c-9-2-9-9 0-10Z" />
+            </g>
+          </svg>
         </div>
-
-        <a className="contact-cta__quote contact-cta__quote--1" href={STATION.whatsappUrl} target="_blank" rel="noopener noreferrer">
-          <Typewriter text={`“Escríbenos por WhatsApp: ${STATION.whatsapp}”`} />
-        </a>
-        <a className="contact-cta__quote contact-cta__quote--2" href={mail}>
-          <Typewriter text={`“${STATION.email}”`} delay={0.3} />
-        </a>
-
-        <div className="contact-cta__media">
-          <div className="contact-cta__card bg-blue">
-            <p className="contact-cta__card-label">Pauta · {STATION.frequency}</p>
-            <a className="contact-cta__card-phone" href={STATION.whatsappUrl} target="_blank" rel="noopener noreferrer">
-              {STATION.whatsapp}
-            </a>
-            <a className="contact-cta__card-mail" href={mail}>
-              {STATION.email}
-            </a>
-            <p className="contact-cta__card-label">
-              {STATION.city} · {STATION.slogan}
-            </p>
+        <div className="pauta-panel__intro">
+          <p className="pauta-panel__eyebrow"><span aria-hidden="true">●</span> ESPACIO COMERCIAL · {STATION.frequency}</p>
+          <h2 id="contact-title">Tu marca<br /><span>también</span><br />puede sonar<span className="pauta-panel__period">.</span></h2>
+          <p className="pauta-panel__description">Conversemos sobre publicidad en Hola Estéreo y las posibilidades para tu negocio.</p>
+          <a className="pauta-panel__button" href={STATION.whatsappUrl} target="_blank" rel="noopener noreferrer">
+            Hablemos por WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div className="pauta-panel__contact">
+          <div className="pauta-panel__signal" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /></div>
+          <p className="pauta-panel__label">Pauta con nosotros</p>
+          <p className="pauta-panel__frequency">106.7 <span>FM</span></p>
+          <div className="pauta-panel__details">
+            <a href={STATION.whatsappUrl} target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><strong>{STATION.whatsapp}</strong></a>
+            <a href={`mailto:${STATION.email}`}><span>Correo comercial</span><strong>{STATION.email}</strong></a>
           </div>
-          <CtaBadge href={STATION.whatsappUrl} label="Escríbenos" className="contact-cta__cta" />
+          <p className="pauta-panel__place">{STATION.city} · {STATION.slogan}</p>
         </div>
       </div>
-
       <div className="contact-cta__marquees">
         <Marquee items={["Pauta con nosotros"]} />
         <Marquee items={[STATION.slogan]} reverse className="marquee--blue" speed={97} />

@@ -207,7 +207,7 @@ function PlayerMenu() {
  * reproductor global, así que la cabecera y la barra siempre coinciden.
  */
 export function PlayerBar() {
-  const { status, volume, muted, available, toggle, setVolume, toggleMute } = usePlayer();
+  const { status, volume, muted, available, nowPlaying, toggle, setVolume, toggleMute } = usePlayer();
   const active = status === "loading" || status === "playing";
   const shownVolume = muted ? 0 : volume;
   const percent = Math.round(shownVolume * 100);
@@ -254,7 +254,7 @@ export function PlayerBar() {
 
       <div className="player__on-air">
         <p className="player__on-air-title">
-          <span className="player__on-air-label">{ON_AIR.label}:</span> {ON_AIR.title}
+          <span className="player__on-air-label">{ON_AIR.label}:</span> {nowPlaying || ON_AIR.title}
         </p>
         <p className="player__on-air-detail">{ON_AIR.detail}</p>
       </div>

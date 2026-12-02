@@ -423,6 +423,23 @@
   }
 }
 
+@media (width < 768px) {
+  :root {
+    --player-height: 5.6rem;
+    --player-bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .player {
+    gap: 0.7rem;
+    border-radius: 1rem;
+  }
+
+  .player__logo { width: 3.8rem; }
+  .player__toggle { width: 4rem; height: 4rem; }
+  .player__title { font-size: 1.4rem; }
+  .player__meta { font-size: 1.1rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .player__wave span,
   .player[data-status="playing"] .player__live-dot {

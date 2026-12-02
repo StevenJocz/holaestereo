@@ -1,0 +1,20 @@
+.videos-hero { background:#075da7; color:#fff; padding:7rem 7% 5rem; }
+.videos-hero > p { font-size:max(12px,1.25rem); letter-spacing:.06em; }
+.videos-hero h1 { font:400 clamp(60px,10vw,145px)/.94 var(--font-display); text-transform:uppercase; margin:4rem 0; }
+.videos-hero h1 span { color:#f32e29; }
+.videos-hero__bottom { border-top:1px solid rgb(255 255 255 / .5); padding-top:2rem; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+.videos-hero__bottom p { font-size:max(15px,1.5rem); line-height:1.5; }
+.videos-hero__bottom span, .videos-card__play { display:grid; place-items:center; background:#ed302b; color:#fff; border-radius:50%; width:max(48px,6rem); height:max(48px,6rem); padding-left:3px; font:20px Arial,sans-serif; }
+.videos-grid .gallery-card__image, .videos-grid .gallery-card--feature .gallery-card__image { aspect-ratio:16/9; }
+.videos-card__play { position:absolute; right:1.5rem; bottom:1.5rem; width:max(42px,4.5rem); height:max(42px,4.5rem); font-size:16px; }
+.video-detail__main { max-width:120rem; margin:auto; padding:6rem 7% 12rem; }
+.video-detail__frame { aspect-ratio:16/9; background:#101010; }
+.video-detail__frame iframe { width:100%; height:100%; border:0; }
+.video-detail__file { display:block; max-width:100%; max-height:80vh; margin:auto; background:#101010; }
+.video-detail__fallback { background:#eff5fa; padding:4rem; font-size:max(16px,1.6rem); line-height:1.6; }
+.video-detail__fallback a, .video-detail__original, .video-detail__copy a { color:#075da7; text-decoration:underline; }
+.video-detail__copy { font:max(17px,1.8rem)/1.7 Arial,sans-serif; margin:4rem auto; overflow-wrap:anywhere; }
+.video-detail__copy p { margin-bottom:1.5em; }
+.video-detail__original { display:inline-block; margin-top:3rem; font-size:max(14px,1.4rem); }
+@media (max-width:900px), (orientation:portrait) { .videos-hero { padding:6rem 6% 4rem; } }
+@media (max-width:600px) { .videos-hero h1 { font-size:clamp(50px,11vw,72px); } .video-detail__main { padding:4rem 6% 9rem; } }

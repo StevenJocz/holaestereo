@@ -1,0 +1,22 @@
+.station-page { padding-top:11rem; background:#fff; color:#151515; }
+.station-page__hero { background:#075da7; color:white; padding:7rem 7% 6rem; }
+.station-page__hero--red { background:#e92e29; }
+.station-page__hero > p { font-size:max(14px,1.4rem); line-height:1.6; max-width:60rem; }
+.station-page__hero h1 { font:400 clamp(62px,10.5vw,155px)/.94 var(--font-display); text-transform:uppercase; margin:3.5rem 0; }
+.station-page__hero h1 span { color:#f7322d; }
+.station-page__hero--red h1 span { color:#075da7; }
+.station-page__body { padding:8rem 7% 11rem; display:grid; grid-template-columns:1fr 1fr; gap:6rem; }
+.station-page__eyebrow { color:#075da7; font-size:max(12px,1.2rem); margin-bottom:2rem; }
+.station-page__body h2 { font:400 clamp(42px,6vw,86px)/1 var(--font-display); text-transform:uppercase; }
+.station-page__body h2 span { color:#e92e29; }
+.station-page__copy { font-size:max(18px,2rem); line-height:1.6; max-width:65rem; }
+.station-page__link { display:inline-block; background:#075da7; color:#fff; font-size:max(14px,1.4rem); margin-top:3rem; padding:1.8rem 2.5rem; }
+.station-page__note { margin-top:4rem; color:#075da7; font-size:max(13px,1.3rem); }
+.station-page__voices { padding:0 4% 10rem; }
+.station-page__contacts > a,.station-page__contacts > div { display:grid; grid-template-columns:1fr auto; gap:1rem; border-bottom:1px solid #c8d6e2; padding:2.5rem 0; }
+.station-page__contacts span { grid-column:1 / -1; color:#075da7; font-size:max(13px,1.3rem); }
+.station-page__contacts strong { font:400 clamp(22px,2.5vw,35px)/1.2 var(--font-display); overflow-wrap:anywhere; }
+.station-page__contacts b { color:#e92e29; font-size:24px; }
+.station-page__contacts > p { font-size:max(15px,1.5rem); line-height:1.6; margin-top:3rem; }
+@media (max-width:900px), (orientation:portrait) { .station-page { padding-top:10rem; } .station-page__hero { padding:6rem 6% 5rem; } .station-page__body { padding:6rem 6% 9rem; } }
+@media (max-width:600px) { .station-page__hero h1 { font-size:clamp(51px,12vw,72px); } .station-page__body { grid-template-columns:1fr; gap:3rem; } }

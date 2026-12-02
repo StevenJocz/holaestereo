@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { STATION } from "@/lib/site";
 import { INITIAL_STATE, reduce, type PlayerStatus } from "./state";
 
@@ -10,6 +10,7 @@ export type Player = {
   muted: boolean;
   /** Hay stream configurado (STREAM_URL). Sin él, todo queda en «Pronto». */
   available: boolean;
+  nowPlaying: string | null;
   toggle(): void;
   setVolume(v: number): void;
   toggleMute(): void;
@@ -20,6 +21,7 @@ const noop = () => {};
 const PlayerContext = createContext<Player>({
   ...INITIAL_STATE,
   available: false,
+  nowPlaying: null,
   toggle: noop,
   setVolume: noop,
   toggleMute: noop,
@@ -36,6 +38,7 @@ export function usePlayer(): Player {
  */
 export function PlayerProvider({ streamUrl, children }: { streamUrl?: string; children?: React.ReactNode }) {
   const [state, dispatch] = useReducer(reduce, INITIAL_STATE);
+  const [nowPlaying, setNowPlaying] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   /** El oyente quiere escuchar. Distingue una pausa propia de una externa (teclas multimedia, corte). */
   const wantRef = useRef(false);
@@ -72,6 +75,20 @@ export function PlayerProvider({ streamUrl, children }: { streamUrl?: string; ch
   }, [streamUrl, release]);
 
   const status = state.status;
+  useEffect(() => {
+    if (status !== "playing") return;
+    const controller = new AbortController();
+    const refresh = async () => {
+      try {
+        const response = await fetch("/api/radio/metadata", { cache: "no-store", signal: controller.signal });
+        const data: { title?: unknown } = await response.json();
+        if (!controller.signal.aborted) setNowPlaying(typeof data.title === "string" && data.title ? data.title : null);
+      } catch { if (!controller.signal.aborted) setNowPlaying(null); }
+    };
+    void refresh();
+    const timer = setInterval(refresh, 30000);
+    return () => { controller.abort(); clearInterval(timer); };
+  }, [status]);
   const toggle = useCallback(() => {
     if (status === "loading" || status === "playing") stop();
     else start();
@@ -127,7 +144,7 @@ export function PlayerProvider({ streamUrl, children }: { streamUrl?: string; ch
     if (!streamUrl || !("mediaSession" in navigator)) return;
     const session = navigator.mediaSession;
     session.metadata = new MediaMetadata({
-      title: STATION.name,
+      title: (status === "playing" && nowPlaying) || STATION.name,
       artist: `${STATION.frequency} · En vivo`,
       artwork: [{ src: "/brand/logo-large.png" }],
     });
@@ -139,7 +156,7 @@ export function PlayerProvider({ streamUrl, children }: { streamUrl?: string; ch
       session.setActionHandler("pause", null);
       session.setActionHandler("stop", null);
     };
-  }, [streamUrl, start, stop]);
+  }, [streamUrl, start, stop, nowPlaying, status]);
 
   useEffect(() => {
     if (!streamUrl || !("mediaSession" in navigator)) return;
@@ -148,8 +165,8 @@ export function PlayerProvider({ streamUrl, children }: { streamUrl?: string; ch
   }, [streamUrl, status]);
 
   const value = useMemo<Player>(
-    () => ({ ...state, available: Boolean(streamUrl), toggle, setVolume, toggleMute }),
-    [state, streamUrl, toggle, setVolume, toggleMute],
+    () => ({ ...state, available: Boolean(streamUrl), nowPlaying: status === "playing" ? nowPlaying : null, toggle, setVolume, toggleMute }),
+    [state, status, streamUrl, nowPlaying, toggle, setVolume, toggleMute],
   );
 
   return (
