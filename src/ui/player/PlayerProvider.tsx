@@ -146,7 +146,7 @@ export function PlayerProvider({ streamUrl, children }: { streamUrl?: string; ch
     session.metadata = new MediaMetadata({
       title: (status === "playing" && nowPlaying) || STATION.name,
       artist: `${STATION.frequency} · En vivo`,
-      artwork: [{ src: "/brand/logo-large.png" }],
+      artwork: [{ src: "/brand/logo-hd.png" }],
     });
     session.setActionHandler("play", start);
     session.setActionHandler("pause", stop);

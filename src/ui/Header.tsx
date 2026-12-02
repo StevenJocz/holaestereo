@@ -126,7 +126,7 @@ export function Header() {
     <>
       <div className="site-header" data-open={open ? "true" : undefined}>
         <Link href="/" className="site-header__logo" aria-label={`${STATION.name}, inicio`} onClick={close}>
-          {/* El logo de la emisora es un PNG pequeño (54 × 30): se pinta a su tamaño dentro del círculo. */}
+          {/* Logo en alta resolución (1200 px), escalado con contain dentro del círculo. */}
           <span className="site-header__logo-image" aria-hidden="true" />
         </Link>
         <div className="site-header__actions">

@@ -22,13 +22,12 @@ export default async function Home() {
     listPosts(db, { categorySlugs: NAV_CATEGORIES, pageSize: 40 }),
   ]);
   const categories = NAV_CATEGORIES.map((slug) => cats.find((c) => c.slug === slug)).filter((c) => !!c);
-  const withImage = pool.items.filter((p) => p.imagePath);
   return (
     <>
       <Hero />
       <SignalInterlude />
       <Collections categories={categories} posts={pool.items} />
-      <Backstage imagePath={withImage[3]?.imagePath ?? withImage[0]?.imagePath ?? null} />
+      <Backstage imagePath="/brand/backstage.jpg" />
       <WordsHighlight />
       <About text={ABOUT_TEXT} />
       <Voices />

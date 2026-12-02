@@ -67,7 +67,7 @@
 .player__logo-image {
   width: 82%;
   aspect-ratio: 54 / 30;
-  background: url("/brand/logo.png") center / contain no-repeat;
+  background: url("/brand/logo-hd.png") center / contain no-repeat;
 }
 
 .player__name {

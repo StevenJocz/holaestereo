@@ -479,7 +479,7 @@
   width: 74%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: url("/brand/logo-large.png") center / 78% auto no-repeat var(--white);
+  background: url("/brand/logo-hd.png") center / 78% auto no-repeat var(--white);
 }
 
 .about__titles {

@@ -10,7 +10,7 @@ export function Footer() {
           <div className="footer-modern__brand">
             <div className="footer-modern__logo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/logo.png" alt="Hola Estéreo" />
+              <img src="/brand/logo-hd.png" alt="Hola Estéreo" />
             </div>
             <p className="footer-modern__tagline">Alegre<br />y popular<span>.</span></p>
             <p className="footer-modern__place">{STATION.frequency} · {STATION.city}, Colombia</p>
