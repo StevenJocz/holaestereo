@@ -1,4 +1,4 @@
-const UPLOADS = /https?:\/\/(?:www\.)?holaestereo\.com\/wp-content\/uploads\/(\d{4}\/\d{2}\/[^\s"'<>(),]+)/g;
+const UPLOADS = /https?:\/\/(?:www\.)?holaestereo\.com\/wp-content\/uploads\/(\d{4}\/\d{2}\/[^\s"'<>(),?#]+)/g;
 
 /** `/media/AAAA/MM/f.ext` para una URL de uploads de WordPress, o `null` si no lo es. */
 export function mediaPathFor(url: string): string | null {

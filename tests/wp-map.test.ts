@@ -33,3 +33,11 @@ describe("rewriteMediaUrls", () => {
     expect(r.urls).toEqual([]);
   });
 });
+
+describe("rewriteMediaUrls con query", () => {
+  it("quita ?_=1 de la ruta y de la URL a descargar", () => {
+    const r = rewriteMediaUrls('<source src="https://www.holaestereo.com/wp-content/uploads/2025/09/v.mp4?_=1">');
+    expect(r.html).toBe('<source src="/media/2025/09/v.mp4?_=1">');
+    expect(r.urls).toEqual(["https://www.holaestereo.com/wp-content/uploads/2025/09/v.mp4"]);
+  });
+});
