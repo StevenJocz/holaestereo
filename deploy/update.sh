@@ -28,15 +28,15 @@ grep -Eq '^DATABASE_URL=.+' .env.docker || { echo 'Falta DATABASE_URL en .env.do
 docker compose run --rm --no-deps holaestereo-web node scripts/migrate.mjs
 docker compose up -d --no-deps holaestereo-web
 
-# Verifica que el sitio responde antes de dar el despliegue por bueno.
-set -a; . ./.env; set +a
-code=000
-for _ in $(seq 1 45); do
-  code=$(curl -s -o /dev/null -m 5 -w '%{http_code}' "http://127.0.0.1:${HOLAESTEREO_PORT:-3310}/" || true)
-  [[ $code =~ ^[23] ]] && break
-  sleep 2
+# Verifica el healthcheck del contenedor antes de dar el despliegue por bueno.
+# No usa curl a 127.0.0.1: dentro del runner (contenedor) esa dirección no es el servidor.
+health=starting
+for _ in $(seq 1 60); do
+  health=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' holaestereo-web 2>/dev/null || echo missing)
+  [[ $health == healthy ]] && break
+  sleep 3
 done
-[[ $code =~ ^[23] ]] || { echo "El sitio no responde tras el despliegue (HTTP $code)." >&2; docker compose logs --tail 30 holaestereo-web >&2; exit 1; }
+[[ $health == healthy ]] || { echo "El contenedor no quedó healthy (estado: $health)." >&2; docker compose logs --tail 30 holaestereo-web >&2; exit 1; }
 
 mkdir -p "$state_dir"
 printf '%s\n' "$deployment_id" > "$state_file.tmp"
